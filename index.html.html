@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReciclaAí - O seu GPS da Reciclagem</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2E7D32; /* Verde floresta */
+            --secondary-color: #81C784; /* Verde claro */
+            --accent-color: #F9A825; /* Amarelo ouro (EcoMoedas) */
+            --bg-color: #F1F8E9; /* Fundo off-white esverdeado */
+            --text-dark: #333333;
+            --text-light: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border-bottom-left-radius: 50% 10%;
+            border-bottom-right-radius: 50% 10%;
+            margin-bottom: 40px;
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 20px auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        /* FUNCIONALIDADES */
+        .features-section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border-bottom: 5px solid var(--secondary-color);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 5px solid var(--primary-color);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        /* PONTOS DE COLETA - VITÓRIA DA CONQUISTA */
+        .locations-section {
+            background-color: white;
+            padding: 60px 20px;
+            border-top: 1px solid #ddd;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .locations-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .location-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .location-item {
+            background-color: var(--bg-color);
+            padding: 20px;
+            border-left: 6px solid var(--primary-color);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .location-item h4 {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .location-item p {
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        /* ALINHAMENTO ODS */
+        .ods-section {
+            max-width: 900px;
+            margin: 60px auto;
+            text-align: center;
+            padding: 30px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .ods-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .ods-badges {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .ods-badge {
+            background-color: var(--bg-color);
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            color: var(--primary-color);
+            border: 2px solid var(--secondary-color);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--text-dark);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ReciclaAí ♻️</h1>
+        <p>O GPS da Reciclagem em Vitória da Conquista</p>
+    </header>
+
+    <section class="hero">
+        <h2>Descarte certo, ganhe recompensas!</h2>
+        <p>Conectamos você aos Ecopontos e cooperativas da nossa cidade. Encontre o local ideal para descartar papel, plástico, vidro, eletrônicos e muito mais.</p>
+        <a href="#locais" class="btn">Ver Ecopontos Próximos</a>
+    </section>
+
+    <section class="features-section">
+        <h2 class="section-title">Como o aplicativo funciona?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🗺️</div>
+                <h3>Mapa Interativo</h3>
+                <p>Encontre o Ecoponto ou Ponto de Entrega Voluntária (PEV) mais próximo de você e trace a rota com um clique.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Onde eu jogo isso?</h3>
+                <p>Pesquise qualquer item (ex: pilha, óleo, vidro quebrado) e descubra o passo a passo de como limpar e separar.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤝</div>
+                <h3>Conexão com Catadores</h3>
+                <p>Tem muito material? Avise no app e conecte-se com cooperativas e catadores locais para realizar a coleta.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🪙</div>
+                <h3>EcoMoedas (Gamificação)</h3>
+                <p>Faça check-in nos ecopontos, ganhe moedas virtuais e troque por descontos no comércio local e brindes sustentáveis!</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="locais" class="locations-section">
+        <div class="locations-container">
+            <h2 class="section-title">📍 Ecopontos em Vitória da Conquista</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: #555;">Estes são os pontos reais da nossa cidade que você pode encontrar no app:</p>
+            
+            <div class="location-list">
+                <div class="location-item">
+                    <h4>Ecoponto 01 - Lomantão</h4>
+                    <p><strong>Endereço:</strong> Estádio Lomanto Jr. (Portão 01)</p>
+                    <p><strong>Recebe:</strong> Plásticos, papel, vidro, metal.</p>
+                    <span class="tag">Coleta Seletiva</span>
+                </div>
+                
+                <div class="location-item">
+                    <h4>Ecoponto 02 - Urbis 2</h4>
+                    <p><strong>Endereço:</strong> CSU – Av. Deraldo Mendes, Urbis 2</p>
+                    <p><strong>Recebe:</strong> Eletrônicos, papelão, plásticos, óleo de cozinha.</p>
+                    <span class="tag">Coleta Seletiva</span>
+                </div>
+                
+                <div class="location-item">
+                    <h4>Ecoponto 03 - Jurema</h4>
+                    <p><strong>Endereço:</strong> Av. Panamá, Bairro Jurema</p>
+                    <p><strong>Recebe:</strong> Materiais recicláveis em geral e pilhas.</p>
+                    <span class="tag">Coleta Seletiva</span>
+                </div>
+
+                <div class="location-item">
+                    <h4>Ecoponto Vila América</h4>
+                    <p><strong>Endereço:</strong> Fundos do Residencial Greenville (Av. E)</p>
+                    <p><strong>Recebe:</strong> Vidros, PET, papel, longa vida, óleo, eletrônicos.</p>
+                    <span class="tag">Ecoponto Completo</span>
+                </div>
+
+                <div class="location-item">
+                    <h4>Galpão de Triagem (Aterro)</h4>
+                    <p><strong>Endereço:</strong> Rod. BA 262, km 08, Dist. Pradoso</p>
+                    <p><strong>Recebe:</strong> Grandes volumes e materiais de cooperativas.</p>
+                    <span class="tag">Cooperativa</span>
+                </div>
+
+                <div class="location-item">
+                    <h4>PEV Bem Querer (Entulhos)</h4>
+                    <p><strong>Endereço:</strong> Rua José Pereira de Oliveira (Fundos do Res. Dona Olívia)</p>
+                    <p><strong>Recebe:</strong> Pequenos volumes de resíduos de construção civil.</p>
+                    <span class="tag">Construção Civil</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ods-section">
+        <h3>🌍 Projeto Alinhado à ONU</h3>
+        <p>O ReciclaAí foi pensado para ajudar Vitória da Conquista a bater as metas dos Objetivos de Desenvolvimento Sustentável (ODS) das Nações Unidas.</p>
+        <div class="ods-badges">
+            <div class="ods-badge">ODS 11: Cidades e Comunidades Sustentáveis</div>
+            <div class="ods-badge">ODS 12: Consumo e Produção Responsáveis</div>
+        </div>
+    </section>
+
+    <footer>
+        <h2>ReciclaAí</h2>
+        <p>Projeto de Meio Ambiente - Transformando a educação ambiental em tecnologia.</p>
+        <p style="margin-top: 10px; font-size: 0.8rem;">Desenvolvido para Vitória da Conquista, BA.</p>
+    </footer>
+
+</body>
+</html>
